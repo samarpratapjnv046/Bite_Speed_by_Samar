@@ -13,15 +13,15 @@ app.get("/", (_req, res) => {
 // Identify endpoint
 app.post("/identify", (req, res) => {
   try {
-    const { email, phone_number } = req.body as IdentifyRequest;
+    const { email, phoneNumber } = req.body as IdentifyRequest;
 
-    if (!email && !phone_number && phone_number !== 0) {
+    if (!email && !phoneNumber && phoneNumber !== 0) {
       return res.status(400).json({
         error: "At least one of email or phoneNumber must be provided",
       });
     }
 
-    const result = identify({ email, phone_number });
+    const result = identify({ email, phoneNumber });
     return res.status(200).json(result);
   } catch (error: any) {
     console.error("Error in /identify:", error);
@@ -41,4 +41,3 @@ async function start() {
 start().catch(console.error);
 
 export default app;
-
